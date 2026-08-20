@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Wallison Cezar | Dev Web - Main Stylesheet
+   ========================================================================== */
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Glassmorphism effects (Dark Mode fallback) */
+.glass-card {
+    background: rgba(23, 23, 23, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card-hover:hover {
+    border-color: rgba(52, 211, 153, 0.4);
+    box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.15);
+}
+
+/* Pulse Animation for Live Badges */
+@keyframes pulse-ring {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.8;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.4;
+    }
+    100% {
+        transform: scale(0.95);
+        opacity: 0.8;
+    }
+}
+
+.animate-pulse-ring {
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Infinite Dynamic Marquee Ticker */
+.marquee-container {
+    overflow: hidden;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.marquee-track {
+    display: inline-flex;
+    animation: marquee-scroll 25s linear infinite;
+}
+
+.marquee-container:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+    0% {
+        transform: translateX(0%);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* Hide Scrollbar for Carousel Track */
+.scrollbar-none::-webkit-scrollbar {
+    display: none;
+}
+.scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Efeito Outdoor / Banner Digital: Animação de Scroll Vertical da Imagem do Site */
+@keyframes outdoor-pan {
+    0% {
+        object-position: top center;
+    }
+    50% {
+        object-position: bottom center;
+    }
+    100% {
+        object-position: top center;
+    }
+}
+
+.animate-outdoor-pan {
+    animation: outdoor-pan 12s ease-in-out infinite alternate;
+}
+
+/* Pausa suave da animação ao passar o mouse */
+.group:hover .animate-outdoor-pan {
+    animation-play-state: paused;
+}
+
+
